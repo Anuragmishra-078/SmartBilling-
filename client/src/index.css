@@ -1631,3 +1631,26 @@ body {
   object-fit: cover;
   border-radius: 50%;
 }
+.nav-links .nav-profile-link img.nav-profile-image {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-card .profile-avatar img {
+  display: block !important;
+  width: 110px !important;
+  height: 110px !important;
+  max-width: 110px !important;
+  max-height: 110px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
