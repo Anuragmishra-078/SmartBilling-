@@ -1798,3 +1798,14 @@ body {
     object-fit: cover;
   }
 }
+/*logout button*/
+.drawer-links .drawer-logout {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.drawer-links .drawer-logout:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
