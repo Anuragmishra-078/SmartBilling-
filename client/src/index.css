@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 :root {
   --bg: #eceff3;
   --surface: #ffffff;
@@ -13,17 +13,35 @@
   --danger: #b42318;
 }
 
+/* ===== Website ki basic settings ===== */
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)),
+    var(--theme-background-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: 'Public Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   line-height: 1.5;
+  
+}
+
+#root {
+  min-height: 100vh;
 }
 
 h1 {
@@ -53,6 +71,13 @@ a {
   border-left: 3px solid var(--danger);
   margin: 0 0 16px;
 }
+
+.success {
+  color: #16a34a;
+  font-size: 14px;
+}
+
+/* ===== Navbar ka CSS ===== */
 
 .nav {
   position: fixed;
@@ -104,12 +129,12 @@ a {
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: #fff;
 }
 
 .nav-links a.active {
-  color: #fff;
   border-bottom: 2px solid #fff;
 }
 
@@ -121,7 +146,39 @@ a {
 .nav .btn-ghost {
   color: #fff;
   border-color: #55606e;
+  padding: 8px 16px;
+border-radius: 11px;
 }
+
+@media (min-width: 769px) {
+  .nav-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nav-center-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+}
+
+/* ===== Common pages ki setting ===== */
 
 .page {
   max-width: 1000px;
@@ -138,47 +195,77 @@ a {
   flex-wrap: wrap;
 }
 
+/* ===== Website ke buttons ka glassy theme CSS ===== */
+
 .btn {
-  display: inline-block;
-  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 92%, white),
+    var(--accent-dark)
+  );
   color: var(--on-accent);
-  border: 1px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 75%, white);
   padding: 9px 16px;
-  border-radius: 3px;
+  border-radius: 11px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  box-shadow:
+    0 4px 12px color-mix(in srgb, var(--accent) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
 }
 
 .btn:hover {
-  background: var(--accent-dark);
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 18px color-mix(in srgb, var(--accent) 30%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   padding: 6px 12px;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-ghost:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .btn-outline {
-  background: transparent;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
   color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .btn-outline:hover {
   background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .btn-large {
@@ -189,6 +276,41 @@ a {
 .danger {
   color: var(--danger);
 }
+
+.admin-view-profile {
+  white-space: nowrap;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 92%, white),
+    var(--accent-dark)
+  );
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.admin-view-profile:hover {
+  background: var(--accent-dark);
+  color: var(--on-accent);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.nav .btn.btn-ghost {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 92%, white),
+    var(--accent-dark)
+  );
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.nav .btn.btn-ghost:hover {
+  background: var(--accent-dark);
+  color: var(--on-accent);
+}
+
+/* ===== Forms aur input fields ka CSS ===== */
 
 label {
   display: block;
@@ -225,6 +347,8 @@ textarea {
   margin-bottom: 10px;
 }
 
+/* ===== Login aur Register page ka CSS ===== */
+
 .auth-wrap {
   display: flex;
   justify-content: center;
@@ -240,25 +364,14 @@ textarea {
   min-height: 100vh;
   padding: 100px 20px 40px;
   background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.08),
-      rgba(255, 255, 255, 0.08)
-    ),
-    url("/images/Mint%20Finance%20Doodle%20Wallpaper.png");
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
+    var(--theme-background-image);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-@media (max-width: 600px) {
-  .auth-wrap.app-background {
-    background-size: cover;
-    background-position: center center;
-    background-attachment: scroll;
-    padding: 100px 16px 30px;
-  }
-}
 .auth-card {
   position: relative;
   z-index: 1;
@@ -281,6 +394,31 @@ textarea {
   width: 100%;
   margin-bottom: 14px;
 }
+
+.auth-logo {
+  display: block;
+  margin: 0 0 14px;
+}
+
+.forgot-password-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+  margin-bottom: 18px;
+}
+
+.forgot-password-link a {
+  color: var(--accent-text);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-password-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Cards, panels aur tables ka CSS ===== */
 
 .panel {
   background: var(--surface);
@@ -348,6 +486,8 @@ tbody tr:last-child td {
   margin-top: 10px;
 }
 
+/* ===== Invoice items aur ledger ka CSS ===== */
+
 .ledger-head,
 .ledger-row {
   display: grid;
@@ -376,6 +516,8 @@ tbody tr:last-child td {
 .ledger-row + .btn {
   margin-top: 8px;
 }
+
+/* ===== Invoice total amount ka CSS ===== */
 
 .totals dl,
 .sheet-totals {
@@ -410,6 +552,8 @@ dd {
 .grand dt {
   color: var(--ink);
 }
+
+/* ===== Invoice preview ka CSS ===== */
 
 .sheet {
   background: var(--surface);
@@ -446,6 +590,8 @@ dd {
   margin-top: 4px;
 }
 
+/* ===== Password show-hide button ka CSS ===== */
+
 .password-field {
   position: relative;
   width: 100%;
@@ -473,26 +619,10 @@ dd {
 }
 
 .password-toggle:hover {
-  color: #8b5cf6;
+  color: var(--accent);
 }
 
-.forgot-password-link {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -10px;
-  margin-bottom: 18px;
-}
-
-.forgot-password-link a {
-  color: var(--primary, #8b5cf6);
-  font-size: 13px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.forgot-password-link a:hover {
-  text-decoration: underline;
-}
+/* ===== Theme color change karne ka CSS ===== */
 
 .theme-picker {
   position: relative;
@@ -521,6 +651,80 @@ dd {
   outline-offset: 2px;
 }
 
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.theme-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 1010;
+  width: 232px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(27, 36, 48, 0.18);
+}
+
+.theme-title {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.swatch-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  cursor: pointer;
+  border-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.swatch-btn.selected {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.theme-popover .swatch-btn:focus-visible {
+  outline-color: var(--ink);
+}
+
+.theme-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.theme-custom input {
+  width: 44px;
+  height: 30px;
+  margin: 0;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.theme-reset {
+  width: 100%;
+}
+
+/* ===== Profile page ka CSS ===== */
+
 .profile-page {
   padding-bottom: 50px;
 }
@@ -534,45 +738,6 @@ dd {
   margin-bottom: 24px;
 }
 
-.nav-profile-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.nav-profile-link svg {
-  flex-shrink: 0;
-}
-
-.profile-actions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  margin-top: 5px;
-}
-
-.profile-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-
-.profile-field input[readonly] {
-  opacity: 0.85;
-  cursor: default;
-}
-
-.profile-eyebrow {
-  display: inline-block;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-
 .profile-heading h1 {
   font-size: 30px;
   margin: 0 0 8px;
@@ -582,6 +747,15 @@ dd {
 .profile-heading p {
   color: var(--muted);
   margin: 0;
+}
+
+.profile-eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
 }
 
 .profile-card {
@@ -599,10 +773,11 @@ dd {
 }
 
 .profile-avatar {
-  width: 76px;
-  height: 76px;
-  min-width: 76px;
+  width: 110px;
+  height: 110px;
+  min-width: 110px;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -610,6 +785,15 @@ dd {
   color: var(--accent);
   font-size: 25px;
   font-weight: 800;
+  flex-shrink: 0;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .profile-user-info h2 {
@@ -706,7 +890,16 @@ dd {
 .profile-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
   margin-top: 5px;
+}
+
+.profile-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 
 .profile-actions button:disabled {
@@ -730,23 +923,6 @@ dd {
   background: rgba(22, 163, 74, 0.08);
   color: #16a34a;
   border: 1px solid rgba(22, 163, 74, 0.2);
-}
-
-.nav-profile-link {
-  display: inline-flex;
-  align-items: center;
-}
-
-.profile-avatar {
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
 }
 
 .profile-picture-controls {
@@ -799,98 +975,45 @@ dd {
   overflow-wrap: anywhere;
 }
 
-.swatch {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+.profile-picture-controls input[type="file"][hidden] {
+  display: none !important;
 }
 
-.theme-popover {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  z-index: 1010;
-  width: 232px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 14px;
-  box-shadow: 0 8px 24px rgba(27, 36, 48, 0.18);
-}
+/* ===== Navbar mein profile photo ka CSS ===== */
 
-.theme-title {
-  margin: 0 0 10px;
-  font-weight: 600;
-}
-
-.swatch-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.swatch-btn {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  cursor: pointer;
-  border-color: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.swatch-btn.selected {
-  box-shadow: 0 0 0 2px var(--ink);
-}
-
-.theme-popover .swatch-btn:focus-visible {
-  outline-color: var(--ink);
-}
-
-.theme-custom {
-  display: flex;
+.nav-profile-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 0 0 10px;
+  gap: 8px;
 }
 
-.theme-custom input {
-  width: 44px;
-  height: 30px;
-  margin: 0;
-  padding: 2px;
-  cursor: pointer;
+.nav-profile-link svg {
+  flex-shrink: 0;
 }
 
-.theme-reset {
-  width: 100%;
-}
-
-.auth-logo {
+.nav-profile-image {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
-  margin: 0 0 14px;
+  flex-shrink: 0;
 }
 
-.head-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.nav-links .nav-profile-link img.nav-profile-image {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
-.section-title,
-.panel-title {
-  font-size: 16px;
-  margin: 0 0 12px;
-}
-
-.section-title {
-  margin-top: 28px;
-}
+/* ===== Dashboard ke stats ka CSS ===== */
 
 .stat-strip {
   display: grid;
@@ -1003,21 +1126,36 @@ dd {
   border-bottom: 0;
 }
 
+/* ===== Home page ki basic settings ===== */
+
 .home {
+  position: relative;
+  min-height: 100vh;
   padding-top: 68px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
+    var(--theme-background-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+/* ===== Home page ke headings aur text ===== */
+
 
 .display,
 .display-sm,
-.sample-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+.sample-title,
+.about-highlight-icon {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 .display {
   font-size: clamp(34px, 5vw, 54px);
-  line-height: 1.08;
+  line-height: 1.12;
   margin: 0 0 18px;
   max-width: 14em;
 }
@@ -1028,16 +1166,33 @@ dd {
   margin: 0 0 24px;
 }
 
+.hero-highlight {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
 .lead {
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 18px;
   color: var(--muted);
   max-width: 32em;
   margin: 0 0 28px;
 }
 
+.sample-title {
+  font-size: 28px;
+  margin: 0;
+}
+/* ===== Home page ka hero section hai ===== */
+
 .hero {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .hero-inner {
@@ -1058,8 +1213,13 @@ dd {
 
 .hero-sheet .sheet {
   padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-top: 4px solid var(--accent);
-  box-shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(27, 36, 48, 0.35);
+  border-radius: 16px;
+  background: #ffffff;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
 }
 
 .sample-title {
@@ -1075,19 +1235,29 @@ dd {
   width: 240px;
 }
 
+
+
+
+/* ===== Home page ke common sections ===== */
+
 .band {
   padding: 56px 20px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .band-alt {
-  background: var(--surface);
-  border-block: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.10);
+  border-block: 1px solid rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .band-inner {
   max-width: 1100px;
   margin: 0 auto;
 }
+
+/* ===== Home page ke features ===== */
 
 .feature-list {
   margin: 0;
@@ -1112,6 +1282,8 @@ dd {
   color: var(--muted);
   max-width: 30em;
 }
+
+/* ===== Home page ke How it works steps ===== */
 
 .steps {
   list-style: none;
@@ -1145,6 +1317,158 @@ dd {
   font-weight: 700;
 }
 
+/* ===== Home page ka About SmartBilling section ===== */
+
+.about-section {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.about-content .display-sm {
+  max-width: 650px;
+  margin-bottom: 18px;
+}
+
+.about-content p {
+  max-width: 650px;
+  color: #46515e;
+  line-height: 1.8;
+  margin: 0 0 14px;
+}
+
+.about-content .btn {
+  margin-top: 12px;
+}
+
+.about-highlight {
+  padding: 35px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.about-highlight-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.about-highlight h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.about-highlight p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ===== Home page ka FAQ section ===== */
+
+.faq-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.faq-heading .display-sm {
+  margin-bottom: 8px;
+}
+
+.faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 12px;
+  padding: 0 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+  background: rgba(228, 240, 235, 0.25);
+  border-color: color-mix(in srgb, var(--accent) 45%, white);
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 18px 30px 18px 0;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ===== Home page ka last CTA section ===== */
+
 .cta-inner {
   display: flex;
   align-items: center;
@@ -1157,30 +1481,333 @@ dd {
   margin-bottom: 6px;
 }
 
+/* ===== Home page ka footer ===== */
+
 .site-footer {
-  border-top: 1px solid var(--line);
-  padding: 22px 20px;
+  padding: 45px 20px 18px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.04);
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  color: var(--ink);
   font-weight: 700;
+  text-decoration: none;
 }
 
-.success {
-  color: #16a34a;
-  font-size: 14px;
+.footer-about p,
+.footer-column p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 14px 0 0;
+  max-width: 260px;
 }
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.footer-column h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.footer-column > a:not(.btn) {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-column > a:not(.btn):hover {
+  color: var(--accent);
+}
+
+.footer-cta {
+  margin-top: 5px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(27, 36, 48, 0.12);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-credit strong {
+  font-family: 'Instrument Serif', serif;
+   font-style: italic;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.italic{
+   font-family: 'Instrument Serif', serif;
+   font-style: italic;
+   font-size: 13px;
+
+}
+/* ===== Invoice notes ke options ka CSS ===== */
+
+.note-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.note-actions .muted {
+  font-size: 13px;
+}
+
+/* ===== Mobile menu aur side drawer ka CSS ===== */
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-menu-overlay,
+.mobile-drawer {
+  display: none;
+}
+
+.drawer-header,
+.drawer-close,
+.drawer-links {
+  display: none;
+}
+
+/* ===== Admin users ki profile photo ka CSS ===== */
+
+.admin-user-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 150px;
+}
+
+.admin-user-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admin-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-user-avatar-button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.admin-user-avatar-button:hover {
+  transform: scale(1.06);
+}
+
+/* ===== Admin user profile modal ka CSS ===== */
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.admin-image-modal,
+.admin-profile-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 25px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.admin-image-overlay {
+  z-index: 10001;
+  background: rgba(10, 15, 22, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.admin-image-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  min-height: auto;
+  padding: 25px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-large-image-circle {
+  width: min(75vw, 380px);
+  height: min(75vw, 380px);
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 25px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.admin-large-image-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.admin-profile-modal-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0 22px;
+}
+
+.admin-profile-modal-top h2 {
+  margin: 0 0 5px;
+  font-size: 21px;
+}
+
+.admin-profile-modal-top p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-profile-modal-avatar {
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  font-size: 19px;
+}
+
+.admin-profile-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-profile-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.admin-profile-details span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-profile-details strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Tablet screen ke liye responsive CSS ===== */
 
 @media (max-width: 860px) {
   .hero-inner {
@@ -1213,7 +1840,23 @@ dd {
   .dash-grid {
     grid-template-columns: 1fr;
   }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-highlight {
+    max-width: 500px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
 }
+
+/* ===== Medium screen aur mobile ke liye responsive CSS ===== */
 
 @media (max-width: 720px) {
   .nav-inner {
@@ -1264,419 +1907,18 @@ dd {
   .billed {
     text-align: left;
   }
-}
 
-@media (max-width: 600px) {
-  .profile-picture-buttons {
-    width: 100%;
-  }
-
-  .profile-picture-buttons button {
-    flex: 1;
-  }
-
-  .profile-upload-actions {
-    align-items: stretch;
-  }
-
-  .profile-container {
-    margin: 12px auto;
-  }
-
-  .profile-card {
-    padding: 20px;
-    border-radius: 16px;
-  }
-
-  .profile-top {
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .profile-avatar {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-    font-size: 20px;
-  }
-
-  .profile-user-info h2 {
-    font-size: 18px;
-  }
-
-  .profile-heading h1 {
-    font-size: 25px;
-  }
-
-  .profile-actions button {
-    width: 100%;
-  }
-
-  .auth-wrap.app-background {
-    background-attachment: scroll;
-    padding: 100px 16px 30px;
-  }
-
-  .auth-card {
-    padding: 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  .stat-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .stat {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .stat:last-child {
-    border-bottom: 0;
-  }
-
-  .theme-toggle-text {
-    display: none;
-  }
-
-  .theme-popover {
-    right: -60px;
-  }
-
-  .bars {
-    gap: 6px;
-  }
-
-  .bar-value {
-    display: none;
-  }
-
-  .nav-links {
-    gap: 9px;
-    font-size: 13px;
-  }
-
-  .nav-inner {
-    padding: 10px 12px;
-  }
-
-  .brand {
-    font-size: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-.home {
-  position: relative;
-  min-height: 100vh;
-  padding-top: 68px;
-  background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.18),
-      rgba(255, 255, 255, 0.18)
-    ),
-    url("/images/Mint%20Finance%20Doodle%20Wallpaper.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-.home .hero,
-.home .band,
-.home .band-alt,
-.home .cta {
-  background: transparent;
-}
-
-.home .hero {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.home .band-alt {
-  border-block: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.home .hero-sheet .sheet,
-.home .sample {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-top: 4px solid var(--accent);
-  border-radius: 14px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
-}
-
-.home .feature {
-  border-top-color: rgba(27, 36, 48, 0.65);
-}
-
-.home .site-footer {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.home .lead,
-.home .muted {
-  color: #46515e;
-}
-
-@media (max-width: 720px) {
-  .home {
-    padding-top: 120px;
-  }
-}
-
-@media (max-width: 600px) {
-  .home {
-    background-attachment: scroll;
-  }
-
-  .home .hero-sheet .sheet {
-    padding: 20px;
-  }
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer-credit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.footer-credit strong {
-  color: var(--accent);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-}
-
-@media (max-width: 720px) {
-  .footer-inner {
+  .footer-bottom {
     flex-direction: column;
     text-align: center;
   }
-}
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer-credit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.footer-credit strong {
-  color: var(--accent);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-}
-
-@media (max-width: 720px) {
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-html {
-  min-height: 100%;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.15),
-      rgba(255, 255, 255, 0.15)
-    ),
-    url("/images/Mint%20Finance%20Doodle%20Wallpaper.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-@media (max-width: 600px) {
-  body {
-    background-attachment: scroll;
-  }
-}
-.note-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.note-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.note-actions .muted {
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .note-options {
-    flex-direction: column;
-  }
-
-  .note-options .btn {
-    width: 100%;
-  }
-}
-.note-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.note-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.note-actions .muted {
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .note-options {
-    flex-direction: column;
-  }
-
-  .note-options .btn {
-    width: 100%;
+  .footer-credit {
+    align-items: center;
   }
 }
 
-.nav-profile-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-profile-image {
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px;
-  max-width: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  flex-shrink: 0;
-}
-
-.profile-avatar {
-  width: 110px;
-  height: 110px;
-  min-width: 110px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-.nav-links .nav-profile-link img.nav-profile-image {
-  display: block !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  max-width: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.profile-card .profile-avatar img {
-  display: block !important;
-  width: 110px !important;
-  height: 110px !important;
-  max-width: 110px !important;
-  max-height: 110px !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
-}
-/*menu bar in phone*/
-
-.mobile-menu-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.mobile-menu-overlay {
-  display: none;
-}
-
-.mobile-drawer {
-  display: none;
-}
+/* ===== Mobile menu aur drawer ka responsive CSS ===== */
 
 @media (max-width: 768px) {
   .nav-inner {
@@ -1798,15 +2040,197 @@ body {
     object-fit: cover;
   }
 }
-/*logout button*/
-.nav .btn.btn-ghost {
-  background: var(--accent) !important;
-  color: var(--on-accent) !important;
-  border-color: var(--accent) !important;
+
+/* ===== Chhoti mobile screen ke liye responsive CSS ===== */
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .auth-wrap.app-background {
+    background-size: cover;
+    background-position: center center;
+    background-attachment: scroll;
+    padding: 100px 16px 30px;
+  }
+
+  .auth-card {
+    padding: 22px;
+  }
+
+  .profile-picture-buttons {
+    width: 100%;
+  }
+
+  .profile-picture-buttons button {
+    flex: 1;
+  }
+
+  .profile-upload-actions {
+    align-items: stretch;
+  }
+
+  .profile-container {
+    margin: 12px auto;
+  }
+
+  .profile-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .profile-top {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    font-size: 20px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 18px;
+  }
+
+  .profile-heading h1 {
+    font-size: 25px;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+  .home {
+    background-attachment: scroll;
+  }
+
+  .home .hero-sheet .sheet {
+    padding: 20px;
+  }
+
+  .about-inner {
+    gap: 24px;
+  }
+
+  .about-highlight {
+    padding: 28px 20px;
+  }
+
+  .faq-item {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .faq-item summary {
+    font-size: 14px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-credit {
+    align-items: center;
+  }
+
+  .admin-image-modal {
+    padding: 12px;
+  }
+
+  .admin-large-image-circle {
+    width: min(78vw, 340px);
+    height: min(78vw, 340px);
+  }
+
+  .admin-profile-modal {
+    padding: 20px;
+  }
+
+  .admin-profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .note-options {
+    flex-direction: column;
+  }
+
+  .note-options .btn {
+    width: 100%;
+  }
+   .home .hero,
+  .home .band-alt,
+  .home .about-highlight,
+  .home .faq-item,
+  .home .site-footer {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}}
+
+@media (max-width: 480px) {
+  .stat-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat:last-child {
+    border-bottom: 0;
+  }
+
+  .theme-toggle-text {
+    display: none;
+  }
+
+  .theme-popover {
+    right: -60px;
+  }
+
+  .bars {
+    gap: 6px;
+  }
+
+  .bar-value {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .nav-inner {
+    padding: 10px 12px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
 }
 
-.nav .btn.btn-ghost:hover {
-  background: var(--accent-dark) !important;
-  color: #fff !important;
-  border-color: var(--accent-dark) !important;
+@media (max-width: 380px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Motion kam rakhne ki accessibility setting ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

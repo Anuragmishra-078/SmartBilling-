@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../AuthContext.jsx';
 import { errorMessage } from '../api.js';
-import { UserRound, Pencil, X, Check, Camera, Trash2 } from 'lucide-react';
+import { Pencil, X, Check, Camera, Trash2 } from 'lucide-react';
 
 export default function Profile() {
   const {
@@ -84,8 +84,12 @@ export default function Profile() {
       const data = await updateProfilePicture(selectedFile);
 
       setSelectedFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      setSuccess(data.message);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+
+      setSuccess(data.message || 'Profile picture updated successfully');
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -106,8 +110,12 @@ export default function Profile() {
       const data = await removeProfilePicture();
 
       setSelectedFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      setSuccess(data.message);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+
+      setSuccess(data.message || 'Profile picture removed successfully');
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -117,6 +125,7 @@ export default function Profile() {
 
   const handleEdit = () => {
     setName(user?.name || '');
+    setSelectedFile(null);
     setError('');
     setSuccess('');
     setIsEditing(true);
@@ -124,7 +133,14 @@ export default function Profile() {
 
   const handleCancel = () => {
     setName(user?.name || '');
+    setSelectedFile(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+
     setError('');
+    setSuccess('');
     setIsEditing(false);
   };
 
@@ -186,7 +202,7 @@ export default function Profile() {
           <div className="profile-picture-controls">
             <div>
               <h3>Profile Picture</h3>
-              <p>Upload JPG, PNG or WEBP. Maximum size 5 MB.</p>
+             
             </div>
 
             <input
@@ -198,15 +214,17 @@ export default function Profile() {
             />
 
             <div className="profile-picture-buttons">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading || removing}
-              >
-                <Camera size={16} />
-                Choose Photo
-              </button>
+              {(!user?.profilePicture || isEditing) && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading || removing}
+                >
+                  <Camera size={16} />
+                  {user?.profilePicture ? 'Change Photo' : 'Choose Photo'}
+                </button>
+              )}
 
               {user?.profilePicture && (
                 <button
@@ -216,7 +234,7 @@ export default function Profile() {
                   disabled={removing || uploading}
                 >
                   <Trash2 size={16} />
-                  {removing ? 'Removing...' : 'Remove'}
+                  {removing ? 'Removing...' : 'Remove Photo'}
                 </button>
               )}
             </div>
@@ -224,20 +242,25 @@ export default function Profile() {
             {selectedFile && (
               <div className="profile-upload-actions">
                 <span>{selectedFile.name}</span>
+
                 <button
                   type="button"
                   className="btn btn-primary"
                   onClick={handleUpload}
-                  disabled={uploading}
+                  disabled={uploading || removing}
                 >
-                  {uploading ? 'Uploading...' : 'Upload Photo'}
+                  {uploading ? 'Uploading...' : 'Save Photo'}
                 </button>
+
                 <button
                   type="button"
                   className="btn btn-ghost"
                   onClick={() => {
                     setSelectedFile(null);
-                    if (fileInputRef.current) fileInputRef.current.value = '';
+
+                    if (fileInputRef.current) {
+                      fileInputRef.current.value = '';
+                    }
                   }}
                   disabled={uploading}
                 >
@@ -249,8 +272,13 @@ export default function Profile() {
 
           <div className="profile-divider"></div>
 
-          {error && <div className="profile-message profile-error">{error}</div>}
-          {success && <div className="profile-message profile-success">{success}</div>}
+          {error && (
+            <div className="profile-message profile-error">{error}</div>
+          )}
+
+          {success && (
+            <div className="profile-message profile-success">{success}</div>
+          )}
 
           <form onSubmit={handleSubmit} className="profile-form">
             <div className="profile-section-title">
@@ -302,7 +330,7 @@ export default function Profile() {
                     type="button"
                     className="btn btn-ghost"
                     onClick={handleCancel}
-                    disabled={saving}
+                    disabled={saving || uploading}
                   >
                     <X size={16} /> Cancel
                   </button>
