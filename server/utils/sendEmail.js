@@ -1,23 +1,25 @@
+const nodemailer = require('nodemailer');
 
-
-const { Resend } = require('resend');
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT || 587),
+  secure: Number(process.env.SMTP_PORT) === 465,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS
+  }
+});
 
 const sendEmail = async ({ to, subject, text, html }) => {
-  const { data, error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM || 'SmartBilling <onboarding@resend.dev>',
+  const info = await transporter.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
     to,
     subject,
     text,
     html
   });
 
-  if (error) {
-    throw new Error(error.message || 'Email could not be sent');
-  }
-
-  return data;
+  return info;
 };
 
 module.exports = sendEmail;

@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
@@ -13,9 +12,7 @@ export default function Register() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    password: '',
-    role: 'user',
-    adminCode: ''
+    password: ''
   });
 
   const [error, setError] = useState('');
@@ -94,25 +91,6 @@ export default function Register() {
             </button>
           </div>
         </label>
-
-        <label>
-          Role
-          <select value={form.role} onChange={set('role')}>
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-        </label>
-
-        {form.role === 'admin' && (
-          <label>
-            Admin code
-            <input
-              required
-              value={form.adminCode}
-              onChange={set('adminCode')}
-            />
-          </label>
-        )}
 
         <button className="btn" disabled={busy}>
           {busy ? 'Sending OTP...' : 'Register'}

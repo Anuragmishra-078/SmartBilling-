@@ -103,7 +103,7 @@ const sendOtpEmail = async (email, otp, purpose) => {
 
 router.post('/register', async (req, res, next) => {
   try {
-    const { name, email, password, role = 'user', adminCode } = req.body;
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -114,21 +114,6 @@ router.post('/register', async (req, res, next) => {
     if (password.length < 6) {
       return res.status(400).json({
         message: 'Password must be at least 6 characters'
-      });
-    }
-
-    if (!['user', 'admin'].includes(role)) {
-      return res.status(400).json({
-        message: 'Invalid role'
-      });
-    }
-
-    if (
-      role === 'admin' &&
-      (!process.env.ADMIN_CODE || adminCode !== process.env.ADMIN_CODE)
-    ) {
-      return res.status(403).json({
-        message: 'Wrong admin code'
       });
     }
 
@@ -157,7 +142,7 @@ router.post('/register', async (req, res, next) => {
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
-      role,
+      role: 'user',
       isEmailVerified: false,
       emailOtpHash: hashOtp(otp),
       emailOtpExpires: otpExpiry(),
